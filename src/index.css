@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Oriental Foodtruck Design System */
+
+@layer base {
+  :root {
+    /* Warm cream background */
+    --background: 40 33% 96%;
+    --foreground: 20 20% 15%;
+
+    /* Card with subtle warmth */
+    --card: 40 30% 98%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 20 20% 15%;
+
+    /* Primary: Rich Terracotta/Burnt Orange */
+    --primary: 16 85% 45%;
+    --primary-foreground: 40 30% 98%;
+
+    /* Secondary: Warm Sand */
+    --secondary: 35 40% 90%;
+    --secondary-foreground: 20 20% 20%;
+
+    /* Muted: Soft beige */
+    --muted: 35 25% 92%;
+    --muted-foreground: 20 10% 45%;
+
+    /* Accent: Turquoise/Teal */
+    --accent: 174 60% 40%;
+    --accent-foreground: 40 30% 98%;
+
+    /* Gold for highlights */
+    --gold: 42 90% 55%;
+    --gold-foreground: 20 20% 15%;
+
+    /* Deep spice for contrast */
+    --spice: 8 70% 35%;
+    --spice-foreground: 40 30% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 30% 98%;
+
+    --border: 35 30% 85%;
+    --input: 35 30% 85%;
+    --ring: 16 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(16 85% 45% / 0.9), hsl(35 80% 50% / 0.85));
+    --gradient-warm: linear-gradient(180deg, hsl(40 33% 96%), hsl(35 40% 92%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 90% 55%), hsl(35 80% 50%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(20 20% 15% / 0.1);
+    --shadow-warm: 0 8px 30px -8px hsl(16 85% 45% / 0.2);
+    --shadow-elevated: 0 20px 40px -12px hsl(20 20% 15% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .pattern-oriental {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a853' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .btn-hero {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300;
+    @apply bg-primary text-primary-foreground hover:scale-105;
+    box-shadow: var(--shadow-warm);
+  }
+
+  .btn-hero:hover {
+    box-shadow: 0 12px 35px -8px hsl(16 85% 45% / 0.4);
+  }
+
+  .btn-secondary-hero {
+    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300;
+    @apply bg-card text-foreground border-2 border-primary/20 hover:border-primary hover:scale-105;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-menu {
+    @apply relative overflow-hidden rounded-2xl bg-card transition-all duration-500;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-menu:hover {
+    @apply scale-[1.02];
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
